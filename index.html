@@ -1,0 +1,374 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Forte, Futuro Sustentável - Agrinho 2026</title>
+
+<style>
+:root{
+    --verde:#2e7d32;
+    --verde2:#43a047;
+    --verde3:#81c784;
+    --fundo:#eef8ef;
+    --branco:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:var(--fundo);
+    color:#333;
+}
+
+header{
+    background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+    url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1200&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+    min-height:70vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+header p{
+    max-width:700px;
+    font-size:1.2rem;
+}
+
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:30px 0;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 6px 20px rgba(0,0,0,.1);
+}
+
+.card h2{
+    color:var(--verde);
+    margin-bottom:15px;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+button{
+    background:var(--verde2);
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:.3s;
+}
+
+button:hover{
+    background:var(--verde);
+    transform:translateY(-2px);
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.barra{
+    width:100%;
+    height:25px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.progresso{
+    width:0%;
+    height:100%;
+    background:green;
+    transition:1s;
+}
+
+.score{
+    position:fixed;
+    top:15px;
+    right:15px;
+    background:white;
+    padding:12px 20px;
+    border-radius:30px;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+    font-weight:bold;
+    z-index:100;
+}
+
+.lixo{
+    font-size:40px;
+    cursor:pointer;
+    transition:.3s;
+    display:inline-block;
+    margin:10px;
+}
+
+.lixo:hover{
+    transform:scale(1.2);
+}
+
+.quiz-btn{
+    display:block;
+    width:100%;
+    margin-top:8px;
+}
+
+footer{
+    background:var(--verde);
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+.info-box{
+    background:#e8f5e9;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="score">
+🏆 Pontos: <span id="pontos">0</span>
+</div>
+
+<header>
+    <h1>🌱 Agro Forte, Futuro Sustentável</h1>
+    <p>
+        Tecnologia para promover a produção agrícola responsável,
+        preservando recursos naturais e garantindo um futuro melhor.
+    </p>
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<div class="card">
+<h2>💧 Calculadora de Água</h2>
+
+<input type="number" id="area" placeholder="Área plantada (ha)">
+<input type="number" id="agua" placeholder="Litros por hectare">
+
+<button onclick="calcularAgua()">Calcular</button>
+
+<div class="resultado" id="resultadoAgua"></div>
+
+<div class="barra">
+<div class="progresso" id="barra"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>🌾 Simulador de Plantio</h2>
+
+<select id="cultura">
+<option value="3000">Milho</option>
+<option value="3500">Soja</option>
+<option value="2500">Feijão</option>
+<option value="4000">Trigo</option>
+</select>
+
+<input type="number" id="hectares" placeholder="Quantidade de hectares">
+
+<button onclick="simular()">Simular Produção</button>
+
+<div class="resultado" id="resultadoPlantio"></div>
+</div>
+
+<div class="card">
+<h2>🌳 Preservação Ambiental</h2>
+
+<p>Ajude a preservar árvores!</p>
+
+<button onclick="plantarArvore()">Plantar Árvore</button>
+
+<div class="resultado">
+Árvores preservadas: <span id="arvores">0</span>
+</div>
+</div>
+
+<div class="card">
+<h2>♻️ Coleta Seletiva</h2>
+
+<p>Clique apenas nos resíduos recicláveis:</p>
+
+<div class="lixo" onclick="reciclar(true)">🧴</div>
+<div class="lixo" onclick="reciclar(true)">📦</div>
+<div class="lixo" onclick="reciclar(false)">🍌</div>
+<div class="lixo" onclick="reciclar(true)">🥫</div>
+</div>
+
+<div class="card">
+<h2>🧠 Quiz Sustentável</h2>
+
+<p>Qual método economiza mais água?</p>
+
+<button class="quiz-btn" onclick="quiz(false)">
+Aspersão sem controle
+</button>
+
+<button class="quiz-btn" onclick="quiz(true)">
+Irrigação por gotejamento
+</button>
+
+<div id="quizResultado" class="resultado"></div>
+</div>
+
+<div class="card">
+<h2>📊 Índice de Sustentabilidade</h2>
+
+<div class="info-box">
+Seu desempenho ambiental aumenta conforme você
+realiza atividades sustentáveis no site.
+</div>
+
+<h3 style="margin-top:15px;">
+Nível: <span id="nivel">Iniciante</span>
+</h3>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+Projeto Agrinho 2026 • Tecnologia para um Agro Sustentável 🌱
+</footer>
+
+<script>
+let pontos = 0;
+let arvores = 0;
+
+function atualizarPontos(valor){
+    pontos += valor;
+    document.getElementById("pontos").textContent = pontos;
+
+    let nivel = "Iniciante";
+
+    if(pontos >= 20) nivel = "Produtor Consciente";
+    if(pontos >= 50) nivel = "Guardião Ambiental";
+    if(pontos >= 100) nivel = "Mestre da Sustentabilidade";
+
+    document.getElementById("nivel").textContent = nivel;
+}
+
+function calcularAgua(){
+    let area = Number(document.getElementById("area").value);
+    let agua = Number(document.getElementById("agua").value);
+
+    let total = area * agua;
+
+    let texto = "";
+    let porcentagem = 100;
+    let cor = "green";
+
+    if(total > 70000){
+        texto = "🔴 Consumo elevado!";
+        porcentagem = 30;
+        cor = "red";
+    }else if(total > 30000){
+        texto = "🟡 Consumo moderado.";
+        porcentagem = 60;
+        cor = "orange";
+    }else{
+        texto = "🟢 Excelente sustentabilidade!";
+        porcentagem = 100;
+        cor = "green";
+        atualizarPontos(10);
+    }
+
+    document.getElementById("resultadoAgua").innerHTML =
+    `Consumo: ${total.toLocaleString()} litros<br>${texto}`;
+
+    let barra = document.getElementById("barra");
+    barra.style.width = porcentagem + "%";
+    barra.style.background = cor;
+}
+
+function simular(){
+    let producao = Number(document.getElementById("cultura").value);
+    let hectares = Number(document.getElementById("hectares").value);
+
+    let total = producao * hectares;
+
+    document.getElementById("resultadoPlantio").innerHTML =
+    `Produção estimada: <b>${total.toLocaleString()} kg</b>`;
+
+    atualizarPontos(5);
+}
+
+function plantarArvore(){
+    arvores++;
+    document.getElementById("arvores").textContent = arvores;
+    atualizarPontos(2);
+}
+
+function reciclar(correto){
+    if(correto){
+        atualizarPontos(3);
+        alert("♻️ Material reciclado corretamente!");
+    }else{
+        alert("❌ Esse resíduo não vai para reciclagem comum.");
+    }
+}
+
+function quiz(correto){
+    const r = document.getElementById("quizResultado");
+
+    if(correto){
+        r.innerHTML = "✅ Resposta correta!";
+        r.style.color = "green";
+        atualizarPontos(10);
+    }else{
+        r.innerHTML = "❌ Resposta incorreta.";
+        r.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
+```
